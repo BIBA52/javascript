@@ -1,0 +1,46 @@
+.pixel-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pixel-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pixel-card:hover .pixel-card__overlay {
+  opacity: 1;
+}
+
+.pixel-card__label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #fff;
+  z-index: 2;
+  text-align: center;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.pixel-card:hover .pixel-card__label {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .pixel-card__label {
+    font-size: 16px;
+  }
+}
